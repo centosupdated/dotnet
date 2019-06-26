@@ -65,7 +65,7 @@ Patch400:       cli-telemetry-optout.patch
 
 ExclusiveArch:  x86_64
 
-BuildRequires:  llvm-toolset
+BuildRequires:  llvm-toolset-6.0-clang
 BuildRequires:  cmake
 # Bootstrap SDK needs OpenSSL 1.0 to run, but we can build and then
 # run with either OpenSSL 1.0 or 1.1
@@ -81,8 +81,8 @@ BuildRequires:  libicu-devel
 %if ! %{use_bundled_libunwind}
 BuildRequires:  libunwind-devel
 %endif
-BuildRequires:  lldb-devel
-BuildRequires:  llvm
+BuildRequires:  llvm-toolset-6.0-lldb-devel
+BuildRequires:  llvm-toolset-6.0-llvm
 BuildRequires:  lttng-ust-devel
 BuildRequires:  make
 BuildRequires:  openssl-devel
@@ -236,6 +236,7 @@ find -iname 'nuget.config' -exec echo {} \; -exec cat {} \; -exec echo \;
 
 
 %build
+scl enable llvm-toolset-6.0 - <<EOF
 set -xe
 
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
@@ -255,6 +256,8 @@ VERBOSE=1 ./build.sh \
   /v:n \
   /p:MinimalConsoleLogOutput=false \
   /p:ContinueOnPrebuiltBaselineError=true
+
+EOF
 
 
 %install
