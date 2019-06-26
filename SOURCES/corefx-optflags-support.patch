@@ -20,9 +20,9 @@ index f4a30ad6cb..f2db68402a 100644
  
 +
 +set (PREVIOUS_CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
-+set (CMAKE_CXX_FLAGS "-D_GNU_SOURCE")
++set (CMAKE_CXX_FLAGS "")
 +set (PREVIOUS_CMAKE_C_FLAGS ${CMAKE_C_FLAGS})
-+set (CMAKE_C_FLAGS "-D_GNU_SOURCE")
++set (CMAKE_C_FLAGS "")
 +
  # We compile with -Werror, so we need to make sure these code fragments compile without warnings.
  # Older CMake versions (3.8) do not assign the result of their tests, causing unused-value errors
