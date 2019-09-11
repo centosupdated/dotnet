@@ -28,9 +28,9 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.12
-%global runtime_version 2.1.12
-%global sdk_version 2.1.508
+%global host_version 2.1.13
+%global runtime_version 2.1.13
+%global sdk_version 2.1.509
 
 Name:           dotnet
 Version:        %{sdk_version}
@@ -329,6 +329,10 @@ echo "Testing build results for debug symbols..."
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Fri Aug 30 2019 Omair Majid <omajid@redhat.com> - 2.1.509-1
+- Update to .NET Core Runtime 2.1.13 and SDK 2.1.509
+- Resolves: RHBZ#1747874
+
 * Mon Jul 15 2019 Omair Majid <omajid@redhat.com> - 2.1.508-1
 - Update to .NET Core Runtime 2.1.12 and SDK 2.1.508
 - Resolves: RHBZ#1729752
