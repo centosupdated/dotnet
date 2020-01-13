@@ -34,7 +34,7 @@
 
 Name:           dotnet
 Version:        %{sdk_version}
-Release:        2%{?dist}
+Release:        2%{?dist}.01
 Summary:        .NET Core CLI tools and runtime
 License:        MIT and ASL 2.0 and BSD
 URL:            https://github.com/dotnet/
@@ -57,7 +57,6 @@ Patch100:       coreclr-build-python3.patch
 Patch101:       coreclr-cmake-python3.patch
 Patch102:       coreclr-mscorlib.patch
 Patch103:       coreclr-pie.patch
-Patch104:       coreclr-assembly-hex-constants.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -209,7 +208,6 @@ pushd src/coreclr
 %patch101 -p1
 %patch102 -p1
 %patch103 -p1
-%patch104 -p1
 popd
 
 pushd src/core-setup
@@ -233,6 +231,8 @@ sed -i 's|-DCLR_CMAKE_USE_SYSTEM_LIBUNWIND=TRUE|-DCLR_CMAKE_USE_SYSTEM_LIBUNWIND
 %endif
 
 cat source-build-info.txt
+
+find -iname 'nuget.config' -exec echo {} \; -exec cat {} \; -exec echo \;
 
 
 %build
@@ -266,27 +266,23 @@ find %{buildroot}%{_libdir}/%{simple_name}/ -type f -name '*.targets' -exec chmo
 find %{buildroot}%{_libdir}/%{simple_name}/ -type f -name '*.dll' -exec chmod -x {} \;
 find %{buildroot}%{_libdir}/%{simple_name}/ -type f -name '*.pubxml' -exec chmod -x {} \;
 
-# Provided by dotnet-host from another SRPM
 # Add ~/.dotnet/tools to $PATH for all users
-#install -dm 0755 %%{buildroot}%%{_sysconfdir}/profile.d/
-#install %%{SOURCE2} %%{buildroot}%%{_sysconfdir}/profile.d/
+install -dm 0755 %{buildroot}%{_sysconfdir}/profile.d/
+install %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/
 
-# Provided by dotnet-host from another SRPM
-#install -dm 755 %%{buildroot}/%%{_datadir}/bash-completion/completions
+install -dm 755 %{buildroot}/%{_datadir}/bash-completion/completions
 # dynamic completion needs the file to be named the same as the base command
-#install src/cli/scripts/register-completions.bash %%{buildroot}/%%{_datadir}/bash-completion/completions/dotnet
+install src/cli/scripts/register-completions.bash %{buildroot}/%{_datadir}/bash-completion/completions/dotnet
 
 # TODO: the zsh completion script needs to be ported to use #compdef
 #install -dm 755 %%{buildroot}/%%{_datadir}/zsh/site-functions
 #install src/cli/scripts/register-completions.zsh %%{buildroot}/%%{_datadir}/zsh/site-functions/_dotnet
 
-# Provided by dotnet-host from another SRPM
-#install -d -m 0755 %%{buildroot}%%{_bindir}
-#ln -s %%{_libdir}/%%{simple_name}/dotnet %%{buildroot}%%{_bindir}/
+install -d -m 0755 %{buildroot}%{_bindir}
+ln -s %{_libdir}/%{simple_name}/dotnet %{buildroot}%{_bindir}/
 
-# Provided by dotnet-host from another SRPM
-#install -d -m 0755 %%{buildroot}%%{_mandir}/man1/
-#find -iname 'dotnet*.1' -type f -exec cp {} %%{buildroot}%%{_mandir}/man1/ \;
+install -d -m 0755 %{buildroot}%{_mandir}/man1/
+find -iname 'dotnet*.1' -type f -exec cp {} %{buildroot}%{_mandir}/man1/ \;
 
 # Check debug symbols in all elf objects. This is not in %%check
 # because native binaries are stripped by rpm-build after %%install.
@@ -294,14 +290,27 @@ find %{buildroot}%{_libdir}/%{simple_name}/ -type f -name '*.pubxml' -exec chmod
 echo "Testing build results for debug symbols..."
 %{SOURCE1} -v %{buildroot}%{_libdir}/%{simple_name}/
 
-# Self-check
+
+%check
 %{buildroot}%{_libdir}/%{simple_name}/dotnet --info
 
-# Provided by dotnet-host from another SRPM
-rm %{buildroot}%{_libdir}/%{simple_name}/LICENSE.txt
-rm %{buildroot}%{_libdir}/%{simple_name}/ThirdPartyNotices.txt
-rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 
+%files -n %{simple_name}
+# empty package useful for dependencies
+
+%files -n %{simple_name}-host
+%dir %{_libdir}/%{simple_name}
+%{_libdir}/%{simple_name}/dotnet
+%dir %{_libdir}/%{simple_name}/host
+%dir %{_libdir}/%{simple_name}/host/fxr
+%{_bindir}/dotnet
+%license %{_libdir}/%{simple_name}/LICENSE.txt
+%license %{_libdir}/%{simple_name}/ThirdPartyNotices.txt
+%doc %{_mandir}/man1/dotnet*.1.gz
+%{_sysconfdir}/profile.d/dotnet.sh
+%dir %{_datadir}/bash-completion
+%dir %{_datadir}/bash-completion/completions
+%{_datadir}/bash-completion/completions/dotnet
 
 %files -n %{simple_name}-host-fxr-2.1
 %dir %{_libdir}/%{simple_name}/host/fxr
@@ -320,41 +329,32 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
-* Thu Aug 29 2019 Omair Majid <omajid@redhat.com> - 2.1.509-2
+* Mon Jan 23 2020 Johnny Hughes <johnny@centos.org> - 2.1.599-2.0.1
+- Bump ENVR for rebuild
+
+* Fri Aug 30 2019 Omair Majid <omajid@redhat.com> - 2.1.509-1
 - Update to .NET Core Runtime 2.1.13 and SDK 2.1.509
-- Resolves: RHBZ#1742959
+- Resolves: RHBZ#1747874
 
-* Thu Aug 15 2019 Omair Majid <omajid@redhat.com> - 2.1.508-3
-- Remove dotnet and dotnet host packages
-- Resolves: RHBZ#1740879
-
-* Tue Aug 13 2019 Omair Majid <omajid@redhat.com> - 2.1.508-2
-- Bump release
-- Resolves: RHBZ#1740308
-
-* Thu Jul 11 2019 Omair Majid <omajid@redhat.com> - 2.1.508-1
+* Mon Jul 15 2019 Omair Majid <omajid@redhat.com> - 2.1.508-1
 - Update to .NET Core Runtime 2.1.12 and SDK 2.1.508
-- Resolves: RHBZ#1728823
+- Resolves: RHBZ#1729752
 
-* Wed Jun 12 2019 Omair Majid <omajid@redhat.com> - 2.1.507-4
-- Bump version
-- Related: RHBZ#1712158
+* Wed May 22 2019 Omair Majid <omajid@redhat.com> - 2.1.507-3
+- Use updated build dependencies for clang/llvm/lldb
+- Resolves: RHBZ#1712874
 
-* Mon May 20 2019 Omair Majid <omajid@redhat.com> - 2.1.507-2
+* Tue May 21 2019 Omair Majid <omajid@redhat.com> - 2.1.507-2
 - Link against strerror_r correctly
-- Resolves: RHBZ#1712158
+- Resolves: RHBZ#1712471
 
-* Thu May 02 2019 Omair Majid <omajid@redhat.com> - 2.1.507-1
+* Mon May 13 2019 Omair Majid <omajid@redhat.com> - 2.1.507-1
 - Update to .NET Core Runtime 2.1.11 and SDK 2.1.507
-- Resolves: RHBZ#1705284
+- Resolves: RHBZ#1710068
 
-* Wed Apr 17 2019 Omair Majid <omajid@redhat.com> - 2.1.506-2
-- Switch away from SCL dependencies for clang/llvm/lldb
-- Resolves: RHBZ#1700908
-
-* Tue Apr 09 2019 Omair Majid <omajid@redhat.com> - 2.1.506-1
+* Thu May 02 2019 Omair Majid <omajid@redhat.com> - 2.1.506-1
 - Update to .NET Core Runtime 2.1.10 and SDK 2.1.506
-- Resolves: RHBZ#1696371
+- Resolves: RHBZ#1696836
 
 * Fri Feb 22 2019 Omair Majid <omajid@redhat.com> - 2.1.504-1
 - Update to .NET Core Runtime 2.1.8 and SDK 2.1.504
