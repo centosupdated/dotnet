@@ -34,7 +34,7 @@
 
 Name:           dotnet
 Version:        %{sdk_version}
-Release:        2%{?dist}.01
+Release:        2%{?dist}.0.1
 Summary:        .NET Core CLI tools and runtime
 License:        MIT and ASL 2.0 and BSD
 URL:            https://github.com/dotnet/
@@ -57,6 +57,7 @@ Patch100:       coreclr-build-python3.patch
 Patch101:       coreclr-cmake-python3.patch
 Patch102:       coreclr-mscorlib.patch
 Patch103:       coreclr-pie.patch
+Patch104:       coreclr-assembly-hex-constants.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -208,6 +209,7 @@ pushd src/coreclr
 %patch101 -p1
 %patch102 -p1
 %patch103 -p1
+%patch104 -p1
 popd
 
 pushd src/core-setup
@@ -329,7 +331,7 @@ echo "Testing build results for debug symbols..."
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
-* Mon Jan 23 2020 Johnny Hughes <johnny@centos.org> - 2.1.599-2.0.1
+* Mon Jan 13 2020 Johnny Hughes <johnny@centos.org> - 2.1.599-2.0.1
 - Bump ENVR for rebuild
 
 * Fri Aug 30 2019 Omair Majid <omajid@redhat.com> - 2.1.509-1
