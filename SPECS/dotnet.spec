@@ -28,9 +28,9 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.15
-%global runtime_version 2.1.15
-%global sdk_version 2.1.511
+%global host_version 2.1.17
+%global runtime_version 2.1.17
+%global sdk_version 2.1.513
 
 Name:           dotnet
 Version:        %{sdk_version}
@@ -51,8 +51,7 @@ Patch11:        corefx-32956-alpn.patch
 
 Patch100:       coreclr-build-python3.patch
 Patch101:       coreclr-cmake-python3.patch
-Patch102:       coreclr-mscorlib.patch
-Patch103:       coreclr-pie.patch
+Patch102:       coreclr-pie.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -203,7 +202,6 @@ pushd src/coreclr
 %patch100 -p1
 %patch101 -p1
 %patch102 -p1
-%patch103 -p1
 popd
 
 pushd src/core-setup
@@ -220,6 +218,10 @@ sed -i 's|/usr/share/dotnet|%{_libdir}/%{simple_name}|' src/core-setup/src/coreh
 
 # Disable warnings
 sed -i 's|skiptests|skiptests ignorewarnings|' repos/coreclr.proj
+
+# If CLR_CMAKE_USE_SYSTEM_LIBUNWIND=TRUE is missing, add it back
+grep CLR_CMAKE_USE_SYSTEM_LIBUNWIND repos/coreclr.proj || \
+    sed -i 's|\$(BuildArguments) </BuildArguments>|$(BuildArguments) cmakeargs -DCLR_CMAKE_USE_SYSTEM_LIBUNWIND=TRUE</BuildArguments>|' repos/coreclr.proj
 
 %if %{use_bundled_libunwind}
 # Use bundled libunwind
@@ -314,6 +316,14 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Tue Mar 24 2020 Omair Majid <omajid@redhat.com> - 2.1.513-1
+- Update to .NET Core Runtime 2.1.17 and SDK 2.1.513
+- Resolves: RHBZ#1816197
+
+* Sat Mar 07 2020 Omair Majid <omajid@redhat.com> - 2.1.512-1
+- Update to .NET Core Runtime 2.1.16 and SDK 2.1.512
+- Resolves: RHBZ#1806955
+
 * Wed Jan 08 2020 Omair Majid <omajid@redhat.com> - 2.1.511-1
 - Update to .NET Core Runtime 2.1.15 and SDK 2.1.511
 - Resolves: RHBZ#1788169
