@@ -34,7 +34,7 @@
 
 Name:           dotnet
 Version:        %{sdk_version}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        .NET Core CLI tools and runtime
 License:        MIT and ASL 2.0 and BSD
 URL:            https://github.com/dotnet/
@@ -316,17 +316,17 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
-* Tue Mar 24 2020 Omair Majid <omajid@redhat.com> - 2.1.513-1
-- Update to .NET Core Runtime 2.1.17 and SDK 2.1.513
-- Resolves: RHBZ#1816197
+* Mon Mar 23 2020 Omair Majid <omajid@redhat.com> - 2.1.513-2
+- Update to .NET Core SDK 2.1.513 and Runtime 2.1.17
+- Resolves: RHBZ#1815640
 
 * Sat Mar 07 2020 Omair Majid <omajid@redhat.com> - 2.1.512-1
 - Update to .NET Core Runtime 2.1.16 and SDK 2.1.512
-- Resolves: RHBZ#1806955
+- Resolves: RHBZ#1799068
 
-* Wed Jan 08 2020 Omair Majid <omajid@redhat.com> - 2.1.511-1
+* Fri Jan 17 2020 Omair Majid <omajid@redhat.com> - 2.1.511-2
 - Update to .NET Core Runtime 2.1.15 and SDK 2.1.511
-- Resolves: RHBZ#1788169
+- Resolves: RHBZ#1786190
 
 * Thu Aug 29 2019 Omair Majid <omajid@redhat.com> - 2.1.509-2
 - Update to .NET Core Runtime 2.1.13 and SDK 2.1.509
