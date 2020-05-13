@@ -28,9 +28,9 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.17
-%global runtime_version 2.1.17
-%global sdk_version 2.1.513
+%global host_version 2.1.18
+%global runtime_version 2.1.18
+%global sdk_version 2.1.514
 
 Name:           dotnet
 Version:        %{sdk_version}
@@ -48,10 +48,14 @@ Source2:        dotnet.sh
 
 Patch10:        corefx-optflags-support.patch
 Patch11:        corefx-32956-alpn.patch
+# This patch is generally applied at tarball-build time, except when we dont build the tarball
+Patch12:        build-corefx-disable-werror.patch
 
 Patch100:       coreclr-build-python3.patch
 Patch101:       coreclr-cmake-python3.patch
 Patch102:       coreclr-pie.patch
+# This patch is generally applied at tarball-build time, except when we dont build the tarball
+Patch103:       build-coreclr-mscorlib.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -196,12 +200,14 @@ applications and micro-services.
 pushd src/corefx
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
 popd
 
 pushd src/coreclr
 %patch100 -p1
 %patch101 -p1
 %patch102 -p1
+%patch103 -p1
 popd
 
 pushd src/core-setup
@@ -316,6 +322,14 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Thu Apr 30 2020 Omair Majid <omajid@redhat.com> - 2.1.514-2
+- Update to new tarball for the release
+- Resolves: RHBZ#1830065
+
+* Thu Apr 30 2020 Omair Majid <omajid@redhat.com> - 2.1.514-1
+- Update to .NET Core SDK 2.1.514 and Runtime 2.1.18
+- Resolves: RHBZ#1830065
+
 * Mon Mar 23 2020 Omair Majid <omajid@redhat.com> - 2.1.513-2
 - Update to .NET Core SDK 2.1.513 and Runtime 2.1.17
 - Resolves: RHBZ#1815640
