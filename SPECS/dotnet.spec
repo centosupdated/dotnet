@@ -28,13 +28,13 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.19
-%global runtime_version 2.1.19
-%global sdk_version 2.1.515
+%global host_version 2.1.20
+%global runtime_version 2.1.20
+%global sdk_version 2.1.516
 
 Name:           dotnet
 Version:        %{sdk_version}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        .NET Core CLI tools and runtime
 License:        MIT and ASL 2.0 and BSD
 URL:            https://github.com/dotnet/
@@ -56,8 +56,6 @@ Patch101:       coreclr-cmake-python3.patch
 Patch102:       coreclr-pie.patch
 # This patch is generally applied at tarball-build time, except when we dont build the tarball
 Patch103:       build-coreclr-mscorlib.patch
-# This patch is generally applied at tarball-build time, except when we dont build the tarball
-Patch104:       build-coreclr-clang10.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -210,7 +208,6 @@ pushd src/coreclr
 %patch101 -p1
 %patch102 -p1
 %patch103 -p1
-%patch104 -p1
 popd
 
 pushd src/core-setup
@@ -325,6 +322,11 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Fri Jul 17 2020 Omair Majid <omajid@redhat.com> - 2.1.516-1
+- Update to .NET Core SDK 2.1.516 and Runtime 2.1.20
+- Resolves: RHBZ#1851971
+- Resolves: RHBZ#1856937
+
 * Thu Jun 11 2020 Omair Majid <omajid@redhat.com> - 2.1.515-2
 - Update to .NET Core SDK 2.1.515 and Runtime 2.1.19
 - Resolves: RHBZ#1843672
