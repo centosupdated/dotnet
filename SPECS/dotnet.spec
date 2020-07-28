@@ -28,9 +28,9 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.13
-%global runtime_version 2.1.13
-%global sdk_version 2.1.509
+%global host_version 2.1.19
+%global runtime_version 2.1.19
+%global sdk_version 2.1.515
 
 Name:           dotnet
 Version:        %{sdk_version}
@@ -40,24 +40,24 @@ License:        MIT and ASL 2.0 and BSD
 URL:            https://github.com/dotnet/
 
 # The source is generated on a RHEL box via:
-# - git clone https://github.com/dotnet/source-build
-# - git checkout v%%{sdk_version}
-# - set environment variables + tweak sources to build
-# - ./build-source-tarball.sh dotnet-%%{sdk_version}
-# - tar cvzf dotnet-%%{sdk_version}.tar.gz dotnet-%%{sdk_version}
+# ./build-dotnet-tarball v%%{sdk_version}-SDK
 
-Source0:        dotnet-v%{runtime_version}.tar.gz
+Source0:        dotnet-v%{sdk_version}-SDK.tar.gz
 Source1:        check-debug-symbols.py
 Source2:        dotnet.sh
 
 Patch10:        corefx-optflags-support.patch
 Patch11:        corefx-32956-alpn.patch
+# This patch is generally applied at tarball-build time, except when we dont build the tarball
+Patch12:        build-corefx-disable-werror.patch
 
 Patch100:       coreclr-build-python3.patch
 Patch101:       coreclr-cmake-python3.patch
-Patch102:       coreclr-mscorlib.patch
-Patch103:       coreclr-pie.patch
-Patch104:       coreclr-assembly-hex-constants.patch
+Patch102:       coreclr-pie.patch
+# This patch is generally applied at tarball-build time, except when we dont build the tarball
+Patch103:       build-coreclr-mscorlib.patch
+# This patch is generally applied at tarball-build time, except when we dont build the tarball
+Patch104:       build-coreclr-clang10.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -197,11 +197,12 @@ applications and micro-services.
 
 
 %prep
-%setup -q -n %{simple_name}-v%{runtime_version}
+%setup -q -n %{simple_name}-v%{sdk_version}-SDK
 
 pushd src/corefx
 %patch10 -p1
 %patch11 -p1
+%patch12 -p1
 popd
 
 pushd src/coreclr
@@ -226,6 +227,10 @@ sed -i 's|/usr/share/dotnet|%{_libdir}/%{simple_name}|' src/core-setup/src/coreh
 
 # Disable warnings
 sed -i 's|skiptests|skiptests ignorewarnings|' repos/coreclr.proj
+
+# If CLR_CMAKE_USE_SYSTEM_LIBUNWIND=TRUE is missing, add it back
+grep CLR_CMAKE_USE_SYSTEM_LIBUNWIND repos/coreclr.proj || \
+    sed -i 's|\$(BuildArguments) </BuildArguments>|$(BuildArguments) cmakeargs -DCLR_CMAKE_USE_SYSTEM_LIBUNWIND=TRUE</BuildArguments>|' repos/coreclr.proj
 
 %if %{use_bundled_libunwind}
 # Use bundled libunwind
@@ -320,6 +325,26 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Thu Jun 11 2020 Omair Majid <omajid@redhat.com> - 2.1.515-2
+- Update to .NET Core SDK 2.1.515 and Runtime 2.1.19
+- Resolves: RHBZ#1843672
+
+* Mon Jun 01 2020 Omair Majid <omajid@redhat.com> - 2.1.514-3
+- Update to .NET Core SDK 2.1.514 and Runtime 2.1.18
+- Resolves: RHBZ#1828392
+
+* Mon Mar 23 2020 Omair Majid <omajid@redhat.com> - 2.1.513-2
+- Update to .NET Core SDK 2.1.513 and Runtime 2.1.17
+- Resolves: RHBZ#1815640
+
+* Sat Mar 07 2020 Omair Majid <omajid@redhat.com> - 2.1.512-1
+- Update to .NET Core Runtime 2.1.16 and SDK 2.1.512
+- Resolves: RHBZ#1799068
+
+* Fri Jan 17 2020 Omair Majid <omajid@redhat.com> - 2.1.511-2
+- Update to .NET Core Runtime 2.1.15 and SDK 2.1.511
+- Resolves: RHBZ#1786190
+
 * Thu Aug 29 2019 Omair Majid <omajid@redhat.com> - 2.1.509-2
 - Update to .NET Core Runtime 2.1.13 and SDK 2.1.509
 - Resolves: RHBZ#1742959
