@@ -28,9 +28,9 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.21
-%global runtime_version 2.1.21
-%global sdk_version 2.1.517
+%global host_version 2.1.22
+%global runtime_version 2.1.22
+%global sdk_version 2.1.518
 
 Name:           dotnet
 Version:        %{sdk_version}
@@ -322,6 +322,10 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Fri Sep 04 2020 Omair Majid <omajid@redhat.com> - 2.1.518-1
+- Update to .NET Core SDK 2.1.518 and Runtime 2.1.22
+- Resolves: RHBZ#1874064
+
 * Mon Aug 17 2020 Omair Majid <omajid@redhat.com> - 2.1.517-1
 - Update to .NET Core SDK 2.1.517 and Runtime 2.1.21
 - Resolves: RHBZ#1866119
