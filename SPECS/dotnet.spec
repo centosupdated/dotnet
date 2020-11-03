@@ -34,7 +34,7 @@
 
 Name:           dotnet
 Version:        %{sdk_version}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        .NET Core CLI tools and runtime
 License:        MIT and ASL 2.0 and BSD
 URL:            https://github.com/dotnet/
@@ -322,33 +322,26 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
-* Mon Aug 31 2020 Omair Majid <omajid@redhat.com> - 2.1.518-2
-- Rebuild to fix tests
-- Resolves: RHBZ#1874146
-
-* Mon Aug 31 2020 Omair Majid <omajid@redhat.com> - 2.1.518-1
+* Fri Sep 04 2020 Omair Majid <omajid@redhat.com> - 2.1.518-1
 - Update to .NET Core SDK 2.1.518 and Runtime 2.1.22
-- Resolves: RHBZ#1874146
+- Resolves: RHBZ#1874064
 
-* Tue Aug 04 2020 Omair Majid <omajid@redhat.com> - 2.1.517-1
+* Mon Aug 17 2020 Omair Majid <omajid@redhat.com> - 2.1.517-1
 - Update to .NET Core SDK 2.1.517 and Runtime 2.1.21
-- Resolves: RHBZ#1866122
+- Resolves: RHBZ#1866119
 
-* Mon Jun 29 2020 Omair Majid <omajid@redhat.com> - 2.1.516-1
+* Fri Jul 17 2020 Omair Majid <omajid@redhat.com> - 2.1.516-1
 - Update to .NET Core SDK 2.1.516 and Runtime 2.1.20
-- Resolves: RHBZ#1851983
+- Resolves: RHBZ#1851971
+- Resolves: RHBZ#1856937
 
-* Wed Jun 03 2020 Omair Majid <omajid@redhat.com> - 2.1.515-1
+* Thu Jun 11 2020 Omair Majid <omajid@redhat.com> - 2.1.515-2
 - Update to .NET Core SDK 2.1.515 and Runtime 2.1.19
-- Resolves: RHBZ#1843680
+- Resolves: RHBZ#1843672
 
-* Thu Apr 30 2020 Omair Majid <omajid@redhat.com> - 2.1.514-2
-- Update to new tarball for the release
-- Resolves: RHBZ#1830065
-
-* Thu Apr 30 2020 Omair Majid <omajid@redhat.com> - 2.1.514-1
+* Mon Jun 01 2020 Omair Majid <omajid@redhat.com> - 2.1.514-3
 - Update to .NET Core SDK 2.1.514 and Runtime 2.1.18
-- Resolves: RHBZ#1830065
+- Resolves: RHBZ#1828392
 
 * Mon Mar 23 2020 Omair Majid <omajid@redhat.com> - 2.1.513-2
 - Update to .NET Core SDK 2.1.513 and Runtime 2.1.17
