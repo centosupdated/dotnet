@@ -28,9 +28,9 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.22
-%global runtime_version 2.1.22
-%global sdk_version 2.1.518
+%global host_version 2.1.23
+%global runtime_version 2.1.23
+%global sdk_version 2.1.519
 
 Name:           dotnet
 Version:        %{sdk_version}
@@ -51,11 +51,8 @@ Patch11:        corefx-32956-alpn.patch
 # This patch is generally applied at tarball-build time, except when we dont build the tarball
 Patch12:        build-corefx-disable-werror.patch
 
-Patch100:       coreclr-build-python3.patch
-Patch101:       coreclr-cmake-python3.patch
-Patch102:       coreclr-pie.patch
-# This patch is generally applied at tarball-build time, except when we dont build the tarball
-Patch103:       build-coreclr-mscorlib.patch
+Patch100:       coreclr-pie.patch
+Patch101:       coreclr-libunwind-fno-common.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -206,8 +203,6 @@ popd
 pushd src/coreclr
 %patch100 -p1
 %patch101 -p1
-%patch102 -p1
-%patch103 -p1
 popd
 
 pushd src/core-setup
@@ -322,6 +317,10 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Thu Oct 01 2020 Omair Majid <omajid@redhat.com> - 2.1.519-1
+- Update to .NET Core SDK 2.1.519 and Runtime 2.1.23
+- Resolves: RHBZ#1884355
+
 * Fri Sep 04 2020 Omair Majid <omajid@redhat.com> - 2.1.518-1
 - Update to .NET Core SDK 2.1.518 and Runtime 2.1.22
 - Resolves: RHBZ#1874064
