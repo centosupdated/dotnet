@@ -28,9 +28,9 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.19
-%global runtime_version 2.1.19
-%global sdk_version 2.1.515
+%global host_version 2.1.25
+%global runtime_version 2.1.25
+%global sdk_version 2.1.521
 
 Name:           dotnet
 Version:        %{sdk_version}
@@ -51,13 +51,8 @@ Patch11:        corefx-32956-alpn.patch
 # This patch is generally applied at tarball-build time, except when we dont build the tarball
 Patch12:        build-corefx-disable-werror.patch
 
-Patch100:       coreclr-build-python3.patch
-Patch101:       coreclr-cmake-python3.patch
-Patch102:       coreclr-pie.patch
-# This patch is generally applied at tarball-build time, except when we dont build the tarball
-Patch103:       build-coreclr-mscorlib.patch
-# This patch is generally applied at tarball-build time, except when we dont build the tarball
-Patch104:       build-coreclr-clang10.patch
+Patch100:       coreclr-pie.patch
+Patch101:       coreclr-libunwind-fno-common.patch
 
 Patch300:       core-setup-4510-commit-id.patch
 Patch301:       core-setup-pie.patch
@@ -208,9 +203,6 @@ popd
 pushd src/coreclr
 %patch100 -p1
 %patch101 -p1
-%patch102 -p1
-%patch103 -p1
-%patch104 -p1
 popd
 
 pushd src/core-setup
@@ -325,6 +317,36 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Wed Feb 10 2021 Omair Majid <omajid@redhat.com> - 2.1.521-2
+- Update to .NET Core SDK 2.1.521 and Runtime 2.1.25
+- Resolves: RHBZ#1921939
+
+* Tue Jan 12 14:41:40 EST 2021 Omair Majid <omajid@redhat.com> - 2.1.520-1
+- Update to .NET Core SDK 2.1.520 and Runtime 2.1.24
+- Resolves: RHBZ#1905575
+
+* Tue Oct 06 2020 Omair Majid <omajid@redhat.com> - 2.1.519-2
+- Bump release
+- Resolves: RHBZ#1884080
+
+* Thu Oct 01 2020 Omair Majid <omajid@redhat.com> - 2.1.519-1
+- Update to .NET Core SDK 2.1.519 and Runtime 2.1.23
+- Drop patches merged upstream
+- Resolves: RHBZ#1884080
+
+* Fri Sep 04 2020 Omair Majid <omajid@redhat.com> - 2.1.518-1
+- Update to .NET Core SDK 2.1.518 and Runtime 2.1.22
+- Resolves: RHBZ#1874064
+
+* Mon Aug 17 2020 Omair Majid <omajid@redhat.com> - 2.1.517-1
+- Update to .NET Core SDK 2.1.517 and Runtime 2.1.21
+- Resolves: RHBZ#1866119
+
+* Fri Jul 17 2020 Omair Majid <omajid@redhat.com> - 2.1.516-1
+- Update to .NET Core SDK 2.1.516 and Runtime 2.1.20
+- Resolves: RHBZ#1851971
+- Resolves: RHBZ#1856937
+
 * Thu Jun 11 2020 Omair Majid <omajid@redhat.com> - 2.1.515-2
 - Update to .NET Core SDK 2.1.515 and Runtime 2.1.19
 - Resolves: RHBZ#1843672
