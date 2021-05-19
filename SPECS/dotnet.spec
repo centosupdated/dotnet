@@ -28,13 +28,13 @@
 
 %global simple_name dotnet
 
-%global host_version 2.1.27
-%global runtime_version 2.1.27
-%global sdk_version 2.1.523
+%global host_version 2.1.28
+%global runtime_version 2.1.28
+%global sdk_version 2.1.524
 
 Name:           dotnet
 Version:        %{sdk_version}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        .NET Core CLI tools and runtime
 License:        MIT and ASL 2.0 and BSD
 URL:            https://github.com/dotnet/
@@ -317,6 +317,10 @@ rm %{buildroot}%{_libdir}/%{simple_name}/dotnet
 %{_libdir}/%{simple_name}/sdk/%{sdk_version}
 
 %changelog
+* Mon May 17 2021 Omair Majid <omajid@redhat.com> - 2.1.524-1
+- Update to .NET SDK 2.1.524 and Runtime 2.1.28
+- Resolves: RHBZ#1953763
+
 * Wed Apr 21 2021 Omair Majid <omajid@redhat.com> - 2.1.523-2
 - Update to .NET SDK 2.1.523 and Runtime 2.1.27
 - Resolves: RHBZ#1946718
